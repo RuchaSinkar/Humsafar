@@ -62,7 +62,11 @@ class OfficialSource(BaseModel):
     source_type: SourceType = SourceType.OTHER
     content: Optional[str] = Field(
         None,
-        description="Retrieved content from the official source used for LLM extraction",
+        description=(
+            "Retrieved text content from this official source page. "
+            "Set by search_service/source_filter after fetching the page. "
+            "Read by llm_service/extraction_service to feed to the LLM."
+        ),
     )
     verified_at: Optional[datetime] = None
 
@@ -115,8 +119,14 @@ class Procedure(BaseModel):
     A complete, structured civic procedure — the core object stored
     in Neo4j and returned to the frontend as a roadmap.
     """
-    service: str = Field(..., description="Normalized service key, e.g. 'domicile_certificate'")
-    jurisdiction: str = Field(..., description="Normalized jurisdiction, e.g. 'Maharashtra'")
+    service: str = Field(
+        ...,
+        description="Normalized service key, e.g. 'domicile_certificate'",
+    )
+    jurisdiction: str = Field(
+        ...,
+        description="Normalized jurisdiction, e.g. 'Maharashtra'",
+    )
 
     eligibility: Optional[str] = None
     prerequisites: List[str] = Field(default_factory=list)
@@ -142,7 +152,10 @@ class RoadmapRequest(BaseModel):
     Incoming request from the frontend when a user submits a
     natural-language civic query.
     """
-    query: str = Field(..., description="Raw user input, e.g. 'domicile certificate in Maharashtra'")
+    query: str = Field(
+        ...,
+        description="Raw user input, e.g. 'domicile certificate in Maharashtra'",
+    )
     # Optional pre-known context if the frontend already has it
     # (e.g. from a follow-up clarification round)
     service_hint: Optional[str] = None
@@ -189,7 +202,8 @@ class DoubtResponse(BaseModel):
     success: bool
     answer: str
     confirmed: bool = Field(
-        ..., description="True if the answer is backed by official sources"
+        ...,
+        description="True if the answer is backed by official sources",
     )
     source_ids: List[str] = Field(default_factory=list)
     error: Optional[str] = None
