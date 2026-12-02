@@ -16,6 +16,7 @@ Humsafar addresses this directly:
 - **Zero-guesswork extraction:** The LLM only extracts facts present in the retrieved government pages and must attach a `source_id` to every step and document. If a fee or detail isn't in the source text, it stays unconfirmed rather than guessed.
 - **Validated dependency graph:** Extracted steps go through structural validation—including Depth-First Search (DFS) cycle detection—so prerequisite chains (`depends_on`) are always valid before reaching the UI.
 - **Step-scoped doubt assistant:** Instead of a generic chatbot, the Q&A assistant only receives the active step's context and its linked official sources. If the answer isn't backed by those sources, it explicitly tells you so.
+- **Built for real-world prep:** Users can switch between **English**, **Hindi**, and **Marathi**, track required documents before visiting an office, and export their checklist plus official portal link directly to **WhatsApp**.
 - **Resilient fallback pipeline:** Fresh SQLite cache → live discovery (Tavily + official filter + Groq/Gemini + validator) → stale SQLite cache → verified demo procedures → clear error message. Users never hit silent failures or blank screens.
 
 ---
@@ -26,6 +27,7 @@ Humsafar addresses this directly:
 - **Document Packing Checklist:** Tracks mandatory and optional documents before you begin, showing which step requires each document and the official portal backing it.
 - **Interactive Journey Map:** Displays sequential steps with dependency locking so prerequisite steps are completed first, along with department, office, mode (online/office), fees, and application links.
 - **Source Provenance Drawer:** Inspect every `.gov.in` / `.nic.in` source backing a procedure, step, or document in one click.
+- **One-Click WhatsApp Checklist Sharing:** Generates a pre-formatted WhatsApp message (`wa.me`) containing the procedure name, document checklist, and official application link so you can save it or share it with family.
 - **Context-Grounded Step Q&A:** Ask questions about the current stop and get answers strictly tied to verified source IDs.
 - **30-Day SQLite Caching:** Validated procedures are cached locally in SQLite with a configurable freshness window (`FRESHNESS_DAYS=30`) for fast repeat lookups.
 - **Editorial UI & Theme Support:** Built with a field-guide / travel-ticket interface, printable completion pass, and light/dark mode toggle.
@@ -36,7 +38,7 @@ Humsafar addresses this directly:
 
 1. **Search:** Enter a procedure and location (e.g., *"Income certificate in Maharashtra"*), pick a popular route, or select a category chip. If the jurisdiction is missing, Humsafar prompts you to specify it.
 2. **Journey Brief:** Review the ticket-style summary—jurisdiction, issuing authority, total steps, official fees, and an expandable *"How Humsafar found this"* pipeline trace—then click **Start journey**.
-3. **Document Checklist:** Check off each required document as you gather it. Click the info icon on any item to see which step requires it and view the official source. Once mandatory documents are checked, proceed to the map.
+3. **Document Checklist:** Check off each required document as you gather it, or click the info icon on any item to see which step requires it and its official source. You can also click **Send checklist to WhatsApp** to send the full document list and official portal link to WhatsApp. Once mandatory documents are checked, proceed to the map.
 4. **Journey Map:** Follow the visual route stop by stop. Click the active stop to view instructions, fees, and department details, open **Inspect Provenance** to verify government URLs, or click **Ask about this step** to open the Doubt Assistant. Locked steps unlock automatically as prior steps are completed.
 5. **Completion Pass:** After clearing the final stop, review the procedural audit log, open the official application portal directly, or print/save your itinerary.
 
